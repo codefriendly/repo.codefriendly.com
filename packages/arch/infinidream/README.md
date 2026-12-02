@@ -19,5 +19,11 @@ Arch's own FFmpeg, OpenSSL, curl and Vulkan libraries instead.
   `magick logo.png -filter Lanczos -resize <n>x<n> -strip PNG32:infinidream-<n>.png`
   for each standard hicolor size (16-512). hicolor has no 1024x1024 directory,
   so the original is not installed.
-- The bundled Lato font is in `Runtime/`; its licence terms have not yet been
-  confirmed and are not installed separately.
+- Lato Regular (OFL-1.1) is not bundled: `ttf-lato` provides the same
+  version (2.015) with its license, and `Lato-Regular.ttf` is a symlink to it.
+  Upstream's copy is skipped. If the font is missing the program warns and uses
+  an embedded font.
+- License: GPL-2.0-only. Upstream's `LICENSE` is GPLv2 with no "or later" grant
+  for most files. Arch's ffmpeg (GPL-3.0-only) and OpenSSL (Apache-2.0) are
+  system libraries linked at runtime; do not host a binary without legal
+  review. See `THIRD-PARTY.md` for bundled assets and their attributions.

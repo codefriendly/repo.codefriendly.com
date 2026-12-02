@@ -1,22 +1,24 @@
 pkgname=infinidream
 pkgver=0.17.3
-pkgrel=2
+pkgrel=3
 _imguicommit=6ded5230d043aa32c755e65c910c2af5002fb9f9
 pkgdesc='Generative visual dream player (infinidream.ai client, formerly Electric Sheep)'
 arch=('x86_64')
 url='https://github.com/e-dream-ai/client'
-license=('GPL-2.0-or-later' 'MIT')
+license=('GPL-2.0-only' 'MIT' 'CC-BY-4.0' 'ISC' 'Apache-2.0')
 depends=('boost-libs' 'curl' 'ffmpeg' 'libdecor' 'libpng' 'libx11' 'libxkbcommon'
-         'openssl' 'vulkan-icd-loader' 'wayland' 'hicolor-icon-theme')
+         'openssl' 'ttf-lato' 'vulkan-icd-loader' 'wayland' 'hicolor-icon-theme')
 makedepends=('boost' 'cmake' 'shaderc' 'vulkan-headers' 'wayland-protocols')
 options=('!debug')
 source=("client-${pkgver}.tar.gz::https://github.com/e-dream-ai/client/archive/refs/tags/${pkgver}.tar.gz"
         "imgui-${_imguicommit}.tar.gz::https://github.com/ocornut/imgui/archive/${_imguicommit}.tar.gz"
         'infinidream-icons.tar.gz'
-        'README.md')
+        'README.md'
+        'THIRD-PARTY.md')
 sha256sums=('75fed2be1f8a9ef18225f819a532912830511599487f2a36bb5ce97643bcebc0'
             '61ae06b25571161cb69ec1401f830cdb02f6bd685c39840daf087991fd7d8851'
             '05366a46fc3c8cc977f81e639d32eec751626a7f4f7fda7bdf4a24ade40e03a3'
+            'SKIP'
             'SKIP')
 
 prepare() {
@@ -33,6 +35,11 @@ build() {
     cmake --build build
 }
 
+check() {
+    # The bundled font is replaced by ttf-lato; fail if its path changes.
+    test -f /usr/share/fonts/TTF/Lato-Regular.ttf
+}
+
 package() {
     local build="$srcdir/client-${pkgver}/client_generic/LinuxBuild/build"
     local libdir=/usr/lib/infinidream
@@ -44,8 +51,12 @@ package() {
     install -Dm644 "$build/BuildData.json" "$pkgdir$libdir/BuildData.json"
     local file
     for file in "$srcdir/client-${pkgver}/client_generic/Runtime"/*; do
+        # Lato comes from ttf-lato, which carries the OFL text.
+        [[ ${file##*/} == Lato-Regular.ttf ]] && continue
         install -Dm644 "$file" "$pkgdir$libdir/${file##*/}"
     done
+
+    ln -s /usr/share/fonts/TTF/Lato-Regular.ttf "$pkgdir$libdir/Lato-Regular.ttf"
 
     install -d "$pkgdir/usr/bin"
     cat > "$pkgdir/usr/bin/infinidream" <<WRAPPER
@@ -66,5 +77,6 @@ WRAPPER
     install -Dm644 ../LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -Dm644 "$srcdir/imgui-${_imguicommit}/LICENSE.txt" \
         "$pkgdir/usr/share/licenses/$pkgname/imgui-LICENSE.txt"
+    install -Dm644 "$srcdir/THIRD-PARTY.md" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.md"
     install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/PACKAGING.md"
 }
