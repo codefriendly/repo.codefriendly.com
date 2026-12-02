@@ -12,11 +12,11 @@ makedepends=('boost' 'cmake' 'shaderc' 'vulkan-headers' 'wayland-protocols')
 options=('!debug')
 source=("client-${pkgver}.tar.gz::https://github.com/e-dream-ai/client/archive/refs/tags/${pkgver}.tar.gz"
         "imgui-${_imguicommit}.tar.gz::https://github.com/ocornut/imgui/archive/${_imguicommit}.tar.gz"
-        'infinidream-icons.zip'
+        'infinidream-icons.tar.gz'
         'README.md')
 sha256sums=('75fed2be1f8a9ef18225f819a532912830511599487f2a36bb5ce97643bcebc0'
             '61ae06b25571161cb69ec1401f830cdb02f6bd685c39840daf087991fd7d8851'
-            '76a19ab48191d4a102797125b4c8053939868db227be2132b99f154efaeba16f'
+            '05366a46fc3c8cc977f81e639d32eec751626a7f4f7fda7bdf4a24ade40e03a3'
             'SKIP')
 
 prepare() {
