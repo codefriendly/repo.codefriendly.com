@@ -25,5 +25,11 @@ Arch's own FFmpeg, OpenSSL, curl and Vulkan libraries instead.
   an embedded font.
 - License: GPL-2.0-only. Upstream's `LICENSE` is GPLv2 with no "or later" grant
   for most files. Arch's ffmpeg (GPL-3.0-only) and OpenSSL (Apache-2.0) are
-  system libraries linked at runtime; do not host a binary without legal
-  review. See `THIRD-PARTY.md` for bundled assets and their attributions.
+  system libraries linked at runtime; a hosted binary has not had a legal review (the owner chose to host it). See `THIRD-PARTY.md` for bundled assets and their attributions.
+
+## Corresponding source
+
+Distribute `infinidream-0.17.3-4.src.tar.zst` next to the binary package. It
+contains the unmodified upstream tag archive and Dear ImGui archive, the
+prebuilt icon archive, and this recipe. No patches are applied. Extract it,
+then run `makepkg` as a non-root user in that directory to rebuild.

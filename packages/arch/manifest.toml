@@ -110,8 +110,9 @@ description = "The command-line RAR compression utility."
 reason = "The RAR license prohibits repackaging; the build downloads RAR from RARLAB."
 
 [infinidream]
-binary_repo = false
+binary_repo = true
 aur_maintainer = false
-local_build = true
+source_archive = true
+architecture = "x86_64"
+debug_package = false
 description = "The infinidream (Electric Sheep) generative dream player, built from source."
-reason = "GPL-2.0-only code that links ffmpeg (GPL-3.0) and OpenSSL (Apache-2.0); binary distribution is unreviewed, so it is built locally."

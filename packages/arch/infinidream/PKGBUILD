@@ -1,6 +1,6 @@
 pkgname=infinidream
 pkgver=0.17.3
-pkgrel=3
+pkgrel=4
 _imguicommit=6ded5230d043aa32c755e65c910c2af5002fb9f9
 pkgdesc='Generative visual dream player (infinidream.ai client, formerly Electric Sheep)'
 arch=('x86_64')
@@ -79,4 +79,13 @@ WRAPPER
         "$pkgdir/usr/share/licenses/$pkgname/imgui-LICENSE.txt"
     install -Dm644 "$srcdir/THIRD-PARTY.md" "$pkgdir/usr/share/licenses/$pkgname/THIRD-PARTY.md"
     install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/PACKAGING.md"
+
+    # Corresponding source (GPL): pristine upstream archives plus this recipe.
+    local archive="$pkgname-$pkgver-$pkgrel.src.tar.zst"
+    tar --zstd -cf "${PKGDEST:-$startdir}/$archive" \
+        -C "$startdir" PKGBUILD .SRCINFO README.md THIRD-PARTY.md \
+        "client-${pkgver}.tar.gz" "imgui-${_imguicommit}.tar.gz" \
+        infinidream-icons.tar.gz
+    (cd "${PKGDEST:-$startdir}" && sha256sum "$archive") \
+        > "${PKGDEST:-$startdir}/$archive.sha256"
 }

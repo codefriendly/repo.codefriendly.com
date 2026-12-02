@@ -1,7 +1,7 @@
 pkgbase = infinidream
 	pkgdesc = Generative visual dream player (infinidream.ai client, formerly Electric Sheep)
 	pkgver = 0.17.3
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/e-dream-ai/client
 	arch = x86_64
 	license = GPL-2.0-only
