@@ -54,7 +54,13 @@ cleanup() {
 trap cleanup EXIT
 trap 'exit 130' INT
 trap 'exit 143' TERM
-container=$(docker create --network bridge --shm-size=512m \
+# Zig tries a host's IPv6 address first and does not fall back to IPv4. The
+# bridge network has no IPv6 route, so pin Codeberg to its current IPv4 address
+# for Zig dependency fetches. Skip the pin if the lookup fails.
+host_options=()
+codeberg_ipv4=$(getent ahostsv4 codeberg.org | awk 'NR == 1 { print $1 }' || true)
+[[ -z $codeberg_ipv4 ]] || host_options+=(--add-host "codeberg.org:$codeberg_ipv4")
+container=$(docker create --network bridge --shm-size=512m "${host_options[@]}" \
   --env "CODEFRIENDLY_REPO=$codefriendly_repo" \
   --tmpfs /tmp:rw,exec,nosuid,nodev,size=2g,mode=1777 "$image")
 # Copy the complete recipe, including local patches, helper scripts, and dotfiles.
