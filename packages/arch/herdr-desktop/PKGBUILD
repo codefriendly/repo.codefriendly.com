@@ -1,10 +1,10 @@
 # Adapted from herdr-app-bin, maintained by Qingxu <me@linioi.com>.
 # Builds CodeFriendly's herdr-app fork: upstream release plus pane-hover focus.
 pkgname=herdr-desktop
-pkgver=0.1.12+codefriendly1
+pkgver=0.1.18+codefriendly1
 pkgrel=1
-_upstreamver=0.1.12
-_commit=90e0b9c34fbad2ebba36bf42a83c0ea7b25dc723
+_upstreamver=0.1.18
+_commit=a3b9764ea76d1f4218872b3f9356c037687d047d
 _ghosttycommit=291fd050b9e9c293c8adb6a140742649b7e42d3a
 _zigver=0.16.0
 pkgdesc='Native desktop workspace for terminals and coding agents that keep running (CodeFriendly pane-hover build)'
@@ -17,7 +17,7 @@ depends=('glibc' 'libgcc' 'fontconfig' 'freetype2' 'libxcb' 'libxkbcommon'
          'libxkbcommon-x11' 'wayland' 'vulkan-icd-loader' 'hicolor-icon-theme'
          'herdr-core>=0.1.11')
 makedepends=('rust>=1.95.0' 'rust-src' 'clang' 'cmake' 'pkgconf')
-checkdepends=('python' 'bun' 'vulkan-swrast' 'desktop-file-utils')
+checkdepends=('python' 'bun' 'vulkan-swrast' 'desktop-file-utils' 'ttf-dejavu')
 optdepends=('vulkan-driver: GPU rendering (required in a desktop session)'
             'git: repository status and Git actions'
             'xdg-utils: open links with the default application')
@@ -30,12 +30,12 @@ source=("$pkgname-$pkgver.tar.gz::$url/archive/$_commit.tar.gz"
         'https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate'
         'herdr-app.desktop' 'PACKAGING.md' 'pacman-updates.patch')
 noextract=('option-ext-0.2.0.crate')
-sha256sums=('53b9c9692a0ea8ea9964151074f6999ec6a4daf6dd75442a529e36835e5c73ff'
+sha256sums=('8d9d43fb1cd065c5f64d454ea9f974f224829341545c75fc7238bec2611ba597'
             'f35b464f1aee22ffda9f6359038b9ad18a784342b4a4fa1cb97a79fb9ade79a4'
             '70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00'
             '04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d'
             '2cc1199525a1bac6364a7397363f96a00db3faaf51aea049f9d4a7f694ef885a'
-            '0e4daa280f52edab1e5dbd22d5bd1b28eb67f6c83a7fa06f6e4eb411bb4d773e'
+            'e530df1390ef928c5ffdeb811fde4255ce5480aaf9d1814c2c6af298a1b0a302'
             'c5cd59a51407ab12925dd94cb66f35f886682a616368c59e71c55fab5b056d01')
 
 prepare() {

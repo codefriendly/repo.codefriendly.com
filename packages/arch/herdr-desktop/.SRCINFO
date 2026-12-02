@@ -1,6 +1,6 @@
 pkgbase = herdr-desktop
 	pkgdesc = Native desktop workspace for terminals and coding agents that keep running (CodeFriendly pane-hover build)
-	pkgver = 0.1.12+codefriendly1
+	pkgver = 0.1.18+codefriendly1
 	pkgrel = 1
 	url = https://github.com/codefriendly/herdr-app
 	arch = x86_64
@@ -23,6 +23,7 @@ pkgbase = herdr-desktop
 	checkdepends = bun
 	checkdepends = vulkan-swrast
 	checkdepends = desktop-file-utils
+	checkdepends = ttf-dejavu
 	makedepends = rust>=1.95.0
 	makedepends = rust-src
 	makedepends = clang
@@ -42,26 +43,26 @@ pkgbase = herdr-desktop
 	optdepends = vulkan-driver: GPU rendering (required in a desktop session)
 	optdepends = git: repository status and Git actions
 	optdepends = xdg-utils: open links with the default application
-	provides = herdr-app=0.1.12
+	provides = herdr-app=0.1.18
 	conflicts = herdr-app
 	conflicts = herdr-app-bin
 	conflicts = herdr-app-desktop-bin
 	noextract = option-ext-0.2.0.crate
 	options = !debug
 	options = !lto
-	source = herdr-desktop-0.1.12+codefriendly1.tar.gz::https://github.com/codefriendly/herdr-app/archive/90e0b9c34fbad2ebba36bf42a83c0ea7b25dc723.tar.gz
+	source = herdr-desktop-0.1.18+codefriendly1.tar.gz::https://github.com/codefriendly/herdr-app/archive/a3b9764ea76d1f4218872b3f9356c037687d047d.tar.gz
 	source = ghostty-291fd050b9e9c293c8adb6a140742649b7e42d3a.tar.gz::https://github.com/ghostty-org/ghostty/archive/291fd050b9e9c293c8adb6a140742649b7e42d3a.tar.gz
 	source = https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz
 	source = https://static.crates.io/crates/option-ext/option-ext-0.2.0.crate
 	source = herdr-app.desktop
 	source = PACKAGING.md
 	source = pacman-updates.patch
-	sha256sums = 53b9c9692a0ea8ea9964151074f6999ec6a4daf6dd75442a529e36835e5c73ff
+	sha256sums = 8d9d43fb1cd065c5f64d454ea9f974f224829341545c75fc7238bec2611ba597
 	sha256sums = f35b464f1aee22ffda9f6359038b9ad18a784342b4a4fa1cb97a79fb9ade79a4
 	sha256sums = 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
 	sha256sums = 04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d
 	sha256sums = 2cc1199525a1bac6364a7397363f96a00db3faaf51aea049f9d4a7f694ef885a
-	sha256sums = 0e4daa280f52edab1e5dbd22d5bd1b28eb67f6c83a7fa06f6e4eb411bb4d773e
+	sha256sums = e530df1390ef928c5ffdeb811fde4255ce5480aaf9d1814c2c6af298a1b0a302
 	sha256sums = c5cd59a51407ab12925dd94cb66f35f886682a616368c59e71c55fab5b056d01
 
 pkgname = herdr-desktop
