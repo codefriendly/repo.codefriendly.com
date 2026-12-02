@@ -1,0 +1,23 @@
+# infinidream source package
+
+Built from the upstream `0.17.3` tag of https://github.com/e-dream-ai/client
+(GPL-2.0-or-later) with its Dear ImGui submodule (MIT) at the pinned commit.
+Upstream's Linux release is an AppImage; this recipe builds from source against
+Arch's own FFmpeg, OpenSSL, curl and Vulkan libraries instead.
+
+- Upstream has no install rules and loads its assets relative to the working
+  directory, so the program is installed in `/usr/lib/infinidream/` and
+  `/usr/bin/infinidream` is a wrapper that changes into that directory.
+- Tag archives contain no git metadata, so the version is passed as
+  `-DAPP_VERSION`.
+- libdecor is a hard dependency: with Wayland enabled but libdecor absent,
+  upstream's DisplayVulkan.cpp references members the header only declares
+  under HAVE_LIBDECOR, and compilation fails.
+- vcpkg and the macOS/Windows submodules are not used.
+- `infinidream-icons.tar.gz` holds `icons/infinidream-<size>.png`, prebuilt from upstream's 1024x1024
+  `Runtime/logo.png` (sha256 514e2638...3364) with
+  `magick logo.png -filter Lanczos -resize <n>x<n> -strip PNG32:infinidream-<n>.png`
+  for each standard hicolor size (16-512). hicolor has no 1024x1024 directory,
+  so the original is not installed.
+- The bundled Lato font is in `Runtime/`; its licence terms have not yet been
+  confirmed and are not installed separately.

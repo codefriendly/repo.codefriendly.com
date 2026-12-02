@@ -1,0 +1,70 @@
+pkgname=infinidream
+pkgver=0.17.3
+pkgrel=2
+_imguicommit=6ded5230d043aa32c755e65c910c2af5002fb9f9
+pkgdesc='Generative visual dream player (infinidream.ai client, formerly Electric Sheep)'
+arch=('x86_64')
+url='https://github.com/e-dream-ai/client'
+license=('GPL-2.0-or-later' 'MIT')
+depends=('boost-libs' 'curl' 'ffmpeg' 'libdecor' 'libpng' 'libx11' 'libxkbcommon'
+         'openssl' 'vulkan-icd-loader' 'wayland' 'hicolor-icon-theme')
+makedepends=('boost' 'cmake' 'shaderc' 'vulkan-headers' 'wayland-protocols')
+options=('!debug')
+source=("client-${pkgver}.tar.gz::https://github.com/e-dream-ai/client/archive/refs/tags/${pkgver}.tar.gz"
+        "imgui-${_imguicommit}.tar.gz::https://github.com/ocornut/imgui/archive/${_imguicommit}.tar.gz"
+        'infinidream-icons.tar.gz'
+        'README.md')
+sha256sums=('75fed2be1f8a9ef18225f819a532912830511599487f2a36bb5ce97643bcebc0'
+            '61ae06b25571161cb69ec1401f830cdb02f6bd685c39840daf087991fd7d8851'
+            '05366a46fc3c8cc977f81e639d32eec751626a7f4f7fda7bdf4a24ade40e03a3'
+            'SKIP')
+
+prepare() {
+    # GitHub tag archives omit submodules; supply the pinned ImGui checkout.
+    rmdir "client-${pkgver}/client_generic/imgui" 2>/dev/null || true
+    ln -sfn "$srcdir/imgui-${_imguicommit}" "client-${pkgver}/client_generic/imgui"
+}
+
+build() {
+    cd "client-${pkgver}/client_generic/LinuxBuild"
+    # The archive has no git tags, so the version must be given explicitly.
+    cmake -B build -DCMAKE_BUILD_TYPE=Release -DAPP_VERSION="${pkgver}" \
+        -Wno-dev
+    cmake --build build
+}
+
+package() {
+    local build="$srcdir/client-${pkgver}/client_generic/LinuxBuild/build"
+    local libdir=/usr/lib/infinidream
+
+    # The program loads shaders, fonts and images from its working directory,
+    # so everything lives together and /usr/bin/infinidream changes into it.
+    install -Dm755 "$build/infinidream" "$pkgdir$libdir/infinidream"
+    cp -a "$build/shaders" "$pkgdir$libdir/shaders"
+    install -Dm644 "$build/BuildData.json" "$pkgdir$libdir/BuildData.json"
+    local file
+    for file in "$srcdir/client-${pkgver}/client_generic/Runtime"/*; do
+        install -Dm644 "$file" "$pkgdir$libdir/${file##*/}"
+    done
+
+    install -d "$pkgdir/usr/bin"
+    cat > "$pkgdir/usr/bin/infinidream" <<WRAPPER
+#!/bin/sh
+cd $libdir || exit 1
+exec ./infinidream "\$@"
+WRAPPER
+    chmod 755 "$pkgdir/usr/bin/infinidream"
+
+    cd "client-${pkgver}/client_generic"
+    install -Dm644 LinuxBuild/infinidream.desktop \
+        "$pkgdir/usr/share/applications/infinidream.desktop"
+    local size
+    for size in 16 22 24 32 36 48 64 72 96 128 192 256 512; do
+        install -Dm644 "$srcdir/icons/infinidream-$size.png" \
+            "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/infinidream.png"
+    done
+    install -Dm644 ../LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$srcdir/imgui-${_imguicommit}/LICENSE.txt" \
+        "$pkgdir/usr/share/licenses/$pkgname/imgui-LICENSE.txt"
+    install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/PACKAGING.md"
+}
