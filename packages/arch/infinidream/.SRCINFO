@@ -25,11 +25,11 @@ pkgbase = infinidream
 	options = !debug
 	source = client-0.17.3.tar.gz::https://github.com/e-dream-ai/client/archive/refs/tags/0.17.3.tar.gz
 	source = imgui-6ded5230d043aa32c755e65c910c2af5002fb9f9.tar.gz::https://github.com/ocornut/imgui/archive/6ded5230d043aa32c755e65c910c2af5002fb9f9.tar.gz
-	source = infinidream-icons.tar.gz
+	source = infinidream-icons.zip
 	source = README.md
 	sha256sums = 75fed2be1f8a9ef18225f819a532912830511599487f2a36bb5ce97643bcebc0
 	sha256sums = 61ae06b25571161cb69ec1401f830cdb02f6bd685c39840daf087991fd7d8851
-	sha256sums = 05366a46fc3c8cc977f81e639d32eec751626a7f4f7fda7bdf4a24ade40e03a3
+	sha256sums = 76a19ab48191d4a102797125b4c8053939868db227be2132b99f154efaeba16f
 	sha256sums = SKIP
 
 pkgname = infinidream

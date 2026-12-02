@@ -12,4 +12,5 @@ new_ver.json
 /packages/arch/*/src/
 /packages/arch/*/pkg/
 /packages/arch/*/*.tar.*
+!/packages/arch/infinidream/infinidream-icons.tar.gz
 /packages/arch/*/*.log

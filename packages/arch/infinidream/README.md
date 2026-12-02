@@ -14,7 +14,7 @@ Arch's own FFmpeg, OpenSSL, curl and Vulkan libraries instead.
   upstream's DisplayVulkan.cpp references members the header only declares
   under HAVE_LIBDECOR, and compilation fails.
 - vcpkg and the macOS/Windows submodules are not used.
-- `infinidream-icons.tar.gz` holds `icons/infinidream-<size>.png`, prebuilt from upstream's 1024x1024
+- `infinidream-icons.zip` holds `icons/infinidream-<size>.png`, prebuilt from upstream's 1024x1024
   `Runtime/logo.png` (sha256 514e2638...3364) with
   `magick logo.png -filter Lanczos -resize <n>x<n> -strip PNG32:infinidream-<n>.png`
   for each standard hicolor size (16-512). hicolor has no 1024x1024 directory,
