@@ -110,6 +110,8 @@ description = "The command-line RAR compression utility."
 reason = "The RAR license prohibits repackaging; the build downloads RAR from RARLAB."
 
 [infinidream]
+published_version = "0.17.3-4"
+published_at = 2026-12-02T01:49:14+00:00
 binary_repo = true
 aur_maintainer = false
 source_archive = true
