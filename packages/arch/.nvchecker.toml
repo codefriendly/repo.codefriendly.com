@@ -8,6 +8,11 @@ github = "bjarneo/cliamp"
 use_latest_release = true
 prefix = "v"
 
+[infinidream]
+source = "github"
+github = "e-dream-ai/client"
+use_latest_release = true
+
 [connectiq-sdk-manager]
 # The download URL is unversioned, and the advertised SDK version changes without
 # a new SDK Manager. Track the download's Last-Modified header instead and compare
