@@ -85,6 +85,12 @@ github = "rockorager/monstar"
 use_latest_release = true
 prefix = "v"
 
+[ollama]
+source = "github"
+github = "ollama/ollama"
+use_latest_release = true
+prefix = "v"
+
 [noson-app]
 source = "github"
 github = "janbar/noson-app"

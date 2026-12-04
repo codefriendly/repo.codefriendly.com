@@ -118,3 +118,10 @@ source_archive = true
 architecture = "x86_64"
 debug_package = false
 description = "The infinidream (Electric Sheep) generative dream player, built from source."
+
+[ollama]
+binary_repo = true
+aur_maintainer = false
+architecture = "x86_64"
+debug_package = false
+description = "Ollama with a trimmed CUDA build: CPU plus ollama-cuda for Ada (RTX 40 series, sm_89) GPUs only."

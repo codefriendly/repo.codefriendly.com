@@ -1,0 +1,37 @@
+pkgbase = ollama
+	pkgdesc = Create, run and share large language models (LLMs)
+	pkgver = 0.40.21
+	pkgrel = 1
+	url = https://github.com/ollama/ollama
+	arch = x86_64
+	license = MIT
+	makedepends = cmake
+	makedepends = git
+	makedepends = go
+	makedepends = cuda
+	depends = libgcc
+	depends = libstdc++
+	depends = glibc
+	options = !lto
+	source = git+https://github.com/ollama/ollama#tag=v0.40.21
+	source = ollama-ld.conf
+	source = ollama.service
+	source = sysusers.conf
+	source = tmpfiles.conf
+	source = remove-dependency-installation.patch
+	b2sums = d8199d5f8c9230308584d77b6933fb5f79bf135df1d541741b1394c83ffe24af5be270b8c716b60127c9c535e633d4a9b2cde48565cfed29971478f2696f1759
+	b2sums = 121a7854b5a7ffb60226aaf22eed1f56311ab7d0a5630579525211d5c096040edbcfd2608169a4b6d83e8b4e4855dbb22f8ebf3d52de78a34ea3d4631b7eff36
+	b2sums = 031e0809a7f564de87017401c83956d43ac29bd0e988b250585af728b952a27d139b3cad0ab1e43750e2cd3b617287d3b81efc4a70ddd61709127f68bd15eabd
+	b2sums = 68622ac2e20c1d4f9741c57d2567695ec7b5204ab43356d164483cd3bc9da79fad72489bb33c8a17c2e5cb3b142353ed5f466ce857b0f46965426d16fb388632
+	b2sums = e8f2b19e2474f30a4f984b45787950012668bf0acb5ad1ebb25cd9776925ab4a6aa927f8131ed53e35b1c71b32c504c700fe5b5145ecd25c7a8284373bb951ed
+	b2sums = 91fa5c6c5b714ab215742e3de01c172bb312ec74d5fe6662539ce6dd4ffbd6f1fa5546cfe36485ed5528c4f9ba73008cc11e96a1af0f4bb2f913674a4bbbb60a
+
+pkgname = ollama
+
+pkgname = ollama-cuda
+	pkgdesc = Create, run and share large language models (LLMs) with CUDA
+	depends = libgcc
+	depends = libstdc++
+	depends = glibc
+	depends = ollama
+	depends = cuda
