@@ -1,11 +1,11 @@
 # Herdr desktop: Arch Linux source build
 
 This package builds CodeFriendly's herdr-app fork, release
-`codefriendly-v0.1.18-r1`, from commit
-a3b9764ea76d1f4218872b3f9356c037687d047d. That is upstream herdr-app v0.1.18
-(9a9ae13d998e6ed74c76e8eb13bdeb2e1420f50c) plus one commit: pane-hover focus.
-The package version is `0.1.18+codefriendly1`; the executable reports
-`herdr-app 0.1.18`. Ghostty VT is pinned to
+`codefriendly-v0.1.21-r1`, from commit
+4033658bbe3d49181f5362e4c5cbcc1683f0cf8c. That is upstream herdr-app v0.1.21
+(4e6c8b3b3a146925aeae9069d4c06d328c2c44a1) plus one commit: pane-hover focus.
+The package version is `0.1.21+codefriendly1`; the executable reports
+`herdr-app 0.1.21`. Ghostty VT is pinned to
 291fd050b9e9c293c8adb6a140742649b7e42d3a. Cargo.lock pins the Rust graph.
 Zig 0.16.0 builds the static VT library. The executable uses system glibc.
 
