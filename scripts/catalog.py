@@ -124,9 +124,10 @@ def site_pages(records):
             version, architecture = record["published_version"], record["architecture"]
             source_archive = f"{SERVER}/sources/{name}-{version}.src.tar.zst" if record.get("source_archive") else None
 
-            def download(binary, arch=architecture):
+            def download(binary, member):
                 # Architecture-independent packages keep -any in their file names
                 # but are served from the repository's architecture directory.
+                arch = "any" if member["arch"] == ["any"] else architecture
                 return f"{SERVER}/{architecture}/{binary}-{version}-{arch}.pkg.tar.zst"
 
             if len(split) > 1:
@@ -140,7 +141,7 @@ def site_pages(records):
                         {
                             "name": member["name"],
                             "description": member["pkgdesc"],
-                            "download": download(member["name"], "any" if member["arch"] == ["any"] else architecture),
+                            "download": download(member["name"], member),
                         }
                         for member in split
                     ],
@@ -153,7 +154,7 @@ def site_pages(records):
                     "name": binary,
                     "version": version,
                     "description": package["description"] if binary == name else f"Debugging symbols for {name}.",
-                    "download": download(binary),
+                    "download": download(binary, split[0]),
                     "source_archive": source_archive,
                 })
     recent = [
