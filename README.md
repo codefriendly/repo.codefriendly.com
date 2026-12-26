@@ -29,6 +29,9 @@ Inclusion does not imply that CodeFriendly is the current AUR maintainer.
 | [remanager](packages/arch/remanager) | Signed binary repository | `sudo pacman -S remanager` |
 | [sononym](packages/arch/sononym) | [AUR — build locally](https://aur.archlinux.org/packages/sononym) | `paru -S sononym` |
 | [strata-fm](packages/arch/strata-fm) | Signed binary repository | `sudo pacman -S strata-fm` |
+| [whelk](packages/arch/whelk) | Signed binary repository | `sudo pacman -S whelk` |
+| [whelk-backgrounds](packages/arch/whelk-backgrounds) | Signed binary repository | `sudo pacman -S whelk-backgrounds` |
+| [whelk-shell](packages/arch/whelk-shell) | Signed binary repository | `sudo pacman -S whelk-shell` |
 <!-- package-catalog:end -->
 
 Configure the [signed binary repository](https://repo.codefriendly.com/#arch)

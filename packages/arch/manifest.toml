@@ -129,6 +129,8 @@ description = "Ollama with a trimmed CUDA build: CPU plus ollama-cuda for Ada (R
 # The whelk packages are maintained in https://github.com/whelk-desktop/whelk-pkgs.
 # Edit them there, then copy the changed recipe here.
 [whelk]
+published_version = "1.0.0-1"
+published_at = 2026-12-26T20:56:01+00:00
 binary_repo = true
 aur_maintainer = false
 architecture = "x86_64"
@@ -136,6 +138,8 @@ debug_package = false
 description = "The complete Whelk desktop for Hyprland: the shell, its wallpapers and the tools they use."
 
 [whelk-shell]
+published_version = "4.6.3-1"
+published_at = 2026-12-26T20:56:01+00:00
 binary_repo = true
 aur_maintainer = false
 architecture = "x86_64"
@@ -143,6 +147,8 @@ debug_package = false
 description = "The Omarchy shell and plugins on stock Arch Linux and Hyprland, without the Omarchy system. Not affiliated with Omarchy."
 
 [whelk-backgrounds]
+published_version = "1.0.0-1"
+published_at = 2026-12-26T20:56:01+00:00
 binary_repo = true
 aur_maintainer = false
 architecture = "x86_64"
