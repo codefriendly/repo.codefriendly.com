@@ -1,6 +1,6 @@
 pkgbase = pangolin
 	pkgdesc = Tunnel client for secure reverse proxy access
-	pkgver = 0.23.0
+	pkgver = 0.24.3
 	pkgrel = 1
 	url = https://github.com/fosrl/cli
 	arch = x86_64
@@ -22,13 +22,13 @@ pkgbase = pangolin
 	conflicts = pangolin-bin
 	options = !debug
 	options = !lto
-	source = cli-0.23.0.tar.gz::https://github.com/fosrl/cli/archive/refs/tags/0.23.0.tar.gz
+	source = cli-0.24.3.tar.gz::https://github.com/fosrl/cli/archive/refs/tags/0.24.3.tar.gz
 	source = pacman-updates.patch
 	source = README.md
 	source = Unicode-LICENSE.txt::https://www.unicode.org/license.txt
-	sha256sums = c1d4de529a758566171900fd2218835df0f85e0c14ce79506c84d5817f57eab6
+	sha256sums = 6da76ce7cbb74819e9a87305fa93f127e09b615c8f3fbd5364f3cbf2038d8ec1
 	sha256sums = d6ef0ecc211cece73eb81bf2ffc96cae35cad7b2439590afb00f04dab8358c12
-	sha256sums = 91ce50264ba924b7493e444c225d9cefd673d34510011966e45c2deaa23bccfe
+	sha256sums = 5214ac3307b37b76ef96a27a66cd49120fb4b6791353814e3120044d289102fe
 	sha256sums = e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96
 
 pkgname = pangolin
