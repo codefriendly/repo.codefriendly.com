@@ -3,7 +3,8 @@
 Monstar is MIT-licensed. Its license is installed beside this file as `LICENSE`.
 This package also includes the following code and data:
 
-- Ghostty at `0fa3d577a5614150ff8e2c152de5fb9d5c6d2dec`: `Ghostty-LICENSE`.
+- Ghostty's `libghostty-vt` 1.1.0 (`vt-1.1.0`, commit
+  `58deb5fb92503433c9da25047f9e7932b0ef1a2c`): `Ghostty-LICENSE`.
 - Ghostty's embedded X11 color table: `Xorg-RGB-COPYING`, from X.Org rgb 1.1.0.
 - zig-wayland at `fc7672f661874aa2015fc19a87ebabce787cf1c7`: `zig-wayland-LICENSE`.
 - uucode at `1fb73433bba5d93366c57f23ff2e9d7939746500`: `uucode-LICENSE.md`,
@@ -11,9 +12,13 @@ This package also includes the following code and data:
   The Hoehrmann notice also covers Ghostty's UTF-8 decoder.
 - Highway at `66486a10623fa0d72fe91260f96c892e41aceb06`:
   `highway-LICENSE-BSD3` (the BSD license option).
-- Ghostty's vendored simdutf 9.0.0: `simdutf-LICENSE-MIT`,
-  `simdutf-LICENSE-APACHE`, and `simdutf-third-party-notices.h`.
-  The full header retains the derived-code notices and modification statements.
+- Ghostty's vendored simdutf 9.0.0 (`ca7acbcea967b5dcbab490066e99e3a6e6925539`):
+  `simdutf-LICENSE-MIT`, `simdutf-LICENSE-APACHE`, and
+  `simdutf-third-party-notices.h`. The full header retains the derived-code
+  notices and modification statements.
+- Wuffs at `7411f488fe2e2c205c3d3b3d28638b7356522930`:
+  `Wuffs-LICENSE-MIT` (the MIT license option). Its generated C code is
+  copyright 2017 The Wuffs Authors.
 - z2d at `8787d71bac42d9aab00428ccb37a4fd453418761`: `z2d-LICENSE` and
   `z2d-COPYING`. These include the notices for its derived code.
 - The embedded Nerd Font symbols: `SymbolsNerdFontMono-LICENSE`.

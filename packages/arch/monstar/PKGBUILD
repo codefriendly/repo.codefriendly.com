@@ -1,7 +1,7 @@
 # Maintainer: Tim Culverhouse <tim@timculverhouse.com>
 # Based on AUR monstar commit 9b4505632201491a73a5b819ee013a2d7616e9a1.
 pkgname=monstar
-pkgver=1.2.0
+pkgver=1.5.0
 pkgrel=1
 _zigver=0.17.1
 _z2dcommit=8787d71bac42d9aab00428ccb37a4fd453418761
@@ -51,7 +51,7 @@ source=(
   'LICENSES.md'
 )
 sha256sums=(
-  'efb637effee79272c545731e323507604fd09b279e2db5601b14a5fd02c01a09'
+  '263298acea85a5ddd646b3233c5c450deb88ee690ec30e8de6589831648ca851'
   '2373168614b527494dff99eb393024608216db79f687d58bad420f6c1e0ad192'
   '3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a'
   'c3c0b845181a67c2f926485299855769afa675bc90b18904c3087ae884cb1873'
@@ -62,7 +62,7 @@ sha256sums=(
   'd25e82e26acd42ca3ccc9993622631163425b869b9e16284226d534cff6470f2'
   'fc8dbc04e03ad4efc08a647ffe7f995b811a95bc04c0e85a56d5277c6593fa5f'
   '3d34610fc6b5e1b0bfe4e2f36171c2d62c28ef05cb8d704f5a0073be41a43b3d'
-  '6f79f75e611f57a7bf5108f177146027506cba9326fcc38d7c5dc4085205e2fc'
+  'dfc3c4c97694bd51d5b2d812f954cf896694db29463bef95bf297593f14d1b06'
 )
 
 prepare() {
@@ -109,6 +109,8 @@ package() {
       "$pkgdir/usr/share/licenses/$pkgname/$header-LICENSE"
   done
   install -Dm644 "$deps"/ghostty-*/LICENSE "$pkgdir/usr/share/licenses/$pkgname/Ghostty-LICENSE"
+  install -Dm644 "$deps/N-V-__8AAP5JWgCGP_AD0teWpa4krRvE9VPZzvviGdbmN4jI/LICENSE-MIT" \
+    "$pkgdir/usr/share/licenses/$pkgname/Wuffs-LICENSE-MIT"
   install -Dm644 "$deps"/wayland-*/LICENSE "$pkgdir/usr/share/licenses/$pkgname/zig-wayland-LICENSE"
   install -Dm644 "$deps"/uucode-*/LICENSE.md "$pkgdir/usr/share/licenses/$pkgname/uucode-LICENSE.md"
   install -Dm644 "$srcdir/rgb-1.1.0/COPYING" "$pkgdir/usr/share/licenses/$pkgname/Xorg-RGB-COPYING"
