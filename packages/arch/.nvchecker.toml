@@ -144,3 +144,10 @@ source = "git"
 git = "https://github.com/WebKit/WebKit"
 include_regex = 'webkitgtk-2\.50\.\d+'
 prefix = "webkitgtk-"
+
+[whelk-shell]
+# whelk and whelk-backgrounds have no upstream to check; whelk-pkgs sets their versions.
+source = "github"
+github = "omacom/omarchy"
+use_latest_release = true
+prefix = "v"

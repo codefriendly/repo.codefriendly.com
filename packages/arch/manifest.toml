@@ -125,3 +125,26 @@ aur_maintainer = false
 architecture = "x86_64"
 debug_package = false
 description = "Ollama with a trimmed CUDA build: CPU plus ollama-cuda for Ada (RTX 40 series, sm_89) GPUs only."
+
+# The whelk packages are maintained in https://github.com/whelk-desktop/whelk-pkgs.
+# Edit them there, then copy the changed recipe here.
+[whelk]
+binary_repo = true
+aur_maintainer = false
+architecture = "x86_64"
+debug_package = false
+description = "The complete Whelk desktop for Hyprland: the shell, its wallpapers and the tools they use."
+
+[whelk-shell]
+binary_repo = true
+aur_maintainer = false
+architecture = "x86_64"
+debug_package = false
+description = "The Omarchy shell and plugins on stock Arch Linux and Hyprland, without the Omarchy system. Not affiliated with Omarchy."
+
+[whelk-backgrounds]
+binary_repo = true
+aur_maintainer = false
+architecture = "x86_64"
+debug_package = false
+description = "At least two wallpapers for every Whelk theme, each with a known source."
