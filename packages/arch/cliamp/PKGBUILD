@@ -1,11 +1,11 @@
 # Maintainer: bjarneo <https://github.com/bjarneo>
 pkgname=cliamp
-pkgver=2.4.1
+pkgver=3.1.0
 pkgrel=1
 pkgdesc='A retro terminal music player inspired by Winamp 2.x'
 arch=('x86_64' 'aarch64')
 url='https://github.com/bjarneo/cliamp'
-license=('GPL-3.0-or-later' 'MIT' 'MIT-0' 'BSD-2-Clause' 'BSD-3-Clause' 'Apache-2.0' 'ISC' 'Unlicense' 'LicenseRef-MIT-Lucent' 'Unicode-3.0')
+license=('GPL-3.0-or-later' 'MIT' 'BSD-2-Clause' 'BSD-3-Clause' 'Apache-2.0' 'ISC' 'Unlicense' 'LicenseRef-MIT-Lucent' 'Unicode-3.0')
 depends=('alsa-lib' 'flac' 'libvorbis' 'libogg' 'mpg123' 'ffmpeg' 'yt-dlp' 'glibc' 'hicolor-icon-theme')
 optdepends=('pipewire-alsa: audio output on PipeWire systems'
   'pulseaudio-alsa: audio output on PulseAudio systems')
@@ -13,16 +13,14 @@ makedepends=('go' 'git')
 options=('!debug' '!lto')
 source=("${pkgname}-${pkgver}.tar.gz::https://github.com/bjarneo/cliamp/archive/refs/tags/v${pkgver}.tar.gz"
         'Unicode-LICENSE.txt::https://www.unicode.org/license.txt'
-        'asm-LICENSE::https://raw.githubusercontent.com/segmentio/asm/v1.2.1/LICENSE'
         'vorbis-go-7a1a428.tar.gz::https://github.com/xlab/vorbis-go/archive/7a1a42804d4d9f8eb7466be0b953c18069c6c271.tar.gz'
         'licensed-vorbis.patch'
         'README.md')
-sha256sums=('fb5e43513b71287cd1db39403a293436b38db2ffa73fcd820a34ba3a73d2523e'
+sha256sums=('c2c0cdb192ff1d1d4ccd1593b4444c855e4148e0e783b42b0e9e505b9e67e27f'
             'e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96'
-            'cca993712df289a5958bdef69031a5dac0f951ac15afeb313f9eeea55ed59443'
             '3ed69aeb154dbbb8da306ea7afb05821fcae93570b2a5d7cddef2fc96cbf5d86'
-            '50abbebe9d7c9cbb955e68408de772bae3b89ae9777428b207237f6b4cc00366'
-            '1447535428e695b9d69affb33f3700e2c8f8bd0966b12c3c3eb2ac10b89b72b9')
+            'ac476aba24f5cfa661f4199f81319254725203e9ef88b98f8e300ad841278351'
+            '0766cf5dc5f5ff7d8bfb623b713ea74395ed1cc05793b6e30dbadeb1d5084752')
 
 prepare() {
     cd "${pkgname}-${pkgver}"
@@ -30,26 +28,16 @@ prepare() {
     export GOPATH="$srcdir/go" GOTOOLCHAIN=local CGO_ENABLED=1 GOMAXPROCS=2
     go mod download
     go mod verify
-    local asm_directory vorbis_directory
-    asm_directory=$(go list -m -f '{{.Dir}}' github.com/segmentio/asm)
-    # The MIT-0 grant exists at the exact tag but is omitted from its Go archive.
-    [[ $(go list -m -f '{{.Version}} {{.Sum}}' github.com/segmentio/asm) == \
-        'v1.2.1 h1:DTNbBqs57ioxAD4PrArqftgypG4/qNpXoJx8TVXxPR0=' ]]
-    chmod u+w "$asm_directory"
-    install -m644 "$srcdir/asm-LICENSE" "$asm_directory/LICENSE"
+    local vorbis_directory
     vorbis_directory=$(go list -m -f '{{.Dir}}' github.com/xlab/vorbis-go)
     # Bind the module's grant to the separately checksummed exact upstream source.
     cmp "$vorbis_directory/LICENSE" \
         "$srcdir/vorbis-go-7a1a42804d4d9f8eb7466be0b953c18069c6c271/LICENSE"
     GOBIN="$GOPATH/bin" GOFLAGS= go install github.com/google/go-licenses/v2@v2.0.1
     export GOFLAGS='-mod=readonly -p=2'
-    # v2.0.1 cannot classify MIT-0. Only this exact checksummed module/notice
-    # receives a manual MIT-0 classification; all other unknowns remain fatal.
-    "$GOPATH/bin/go-licenses" report . --ignore github.com/segmentio/asm > dependency-licenses.csv
-    printf '%s\n' 'github.com/segmentio/asm,https://github.com/segmentio/asm/blob/v1.2.1/LICENSE,MIT-0' \
-        >> dependency-licenses.csv
-    "$GOPATH/bin/go-licenses" check . --ignore github.com/segmentio/asm \
-        --allowed_licenses=GPL-3.0,MIT,MIT-0,BSD-2-Clause,BSD-3-Clause,Apache-2.0,ISC,Unlicense,LicenseRef-MIT-Lucent
+    "$GOPATH/bin/go-licenses" report . > dependency-licenses.csv
+    "$GOPATH/bin/go-licenses" check . \
+        --allowed_licenses=GPL-3.0,MIT,BSD-2-Clause,BSD-3-Clause,Apache-2.0,ISC,Unlicense,LicenseRef-MIT-Lucent
     go list -deps -f '{{with .Module}}{{.Path}}{{"\t"}}{{.Dir}}{{end}}' . \
         | sort -u > dependency-modules.tsv
     local module directory file
@@ -105,7 +93,7 @@ package() {
         --exclude="$pkgname-$pkgver/cliamp" \
         -C "$srcdir" "$pkgname-$pkgver" \
         -C "$startdir" PKGBUILD .SRCINFO README.md licensed-vorbis.patch \
-        "$pkgname-$pkgver.tar.gz" Unicode-LICENSE.txt asm-LICENSE vorbis-go-7a1a428.tar.gz
+        "$pkgname-$pkgver.tar.gz" Unicode-LICENSE.txt vorbis-go-7a1a428.tar.gz
     (cd "${PKGDEST:-$startdir}" && sha256sum "$archive") \
         > "${PKGDEST:-$startdir}/$archive.sha256"
 }
