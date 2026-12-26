@@ -7,6 +7,9 @@ accepted = [
 ]
 ignore-dev-dependencies = true
 workarounds = ["chrono"]
+# The pinned Rune font crate ships OFL assets; the release does not embed them.
+[rune-text-fonts]
+accepted = ["OFL-1.1"]
 
 # Fetch omitted notices from the exact Git commit recorded in each crate.
 # A changed notice fails its checksum and requires review.
@@ -68,3 +71,33 @@ license = "Apache-2.0 OR BSL-1.0"
 path = "LICENSE-APACHE"
 license = "Apache-2.0"
 checksum = "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+
+[ab_glyph_rasterizer.clarify]
+license = "Apache-2.0"
+[[ab_glyph_rasterizer.clarify.files]]
+path = "LICENSE"
+checksum = "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+
+[alloc-stdlib.clarify]
+license = "BSD-3-Clause"
+[[alloc-stdlib.clarify.git]]
+path = "LICENSE"
+checksum = "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+
+[brotli-decompressor.clarify]
+license = "BSD-3-Clause"
+[[brotli-decompressor.clarify.files]]
+path = "LICENSE"
+checksum = "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae"
+
+[lua-src.clarify]
+license = "MIT"
+[[lua-src.clarify.files]]
+path = "LICENSE"
+checksum = "bb53bb4136a0ac250ba54c3baf6fb0ee22f33879a696848dc0d0aa64dfa9412d"
+
+[mlua-sys.clarify]
+license = "MIT"
+[[mlua-sys.clarify.git]]
+path = "LICENSE"
+checksum = "63b61a30d3e3abcfcb1bda4b99f4eea9fdb7d6ab05fbc513461fef6cf89baf29"

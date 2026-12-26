@@ -1,12 +1,12 @@
 # Based on AUR strata-fm-git by tassiovirginio <tassiovirginio@gmail.com>.
 # AUR commit: 14f20b90de99f7680c8dfe258e824d236d0d89e4.
 pkgname=strata-fm
-pkgver=1.2.1
+pkgver=1.5.1
 pkgrel=1
 pkgdesc='A fast, keyboard-first file manager for Linux (without RAR support)'
 arch=('x86_64' 'aarch64')
 url='https://stratafiles.io/'
-license=('GPL-3.0-or-later' 'MIT' 'Apache-2.0' 'BSD-2-Clause' 'BSD-3-Clause' 'CC0-1.0'
+license=('MIT' 'Apache-2.0' 'BSD-2-Clause' 'BSD-3-Clause' 'CC0-1.0'
          'CDLA-Permissive-2.0' 'ISC' 'Unicode-3.0' 'Zlib' 'bzip2-1.0.6'
          'OFL-1.1')
 provides=("strata=$pkgver")
@@ -15,25 +15,28 @@ conflicts=('strata' 'strata-bin' 'strata-fm-git' 'strata-rc-bin')
 # This does not disable the Rust release profile's own LTO.
 options=('!debug' '!lto')
 depends=(
-  'bubblewrap' 'cairo' 'fontconfig' 'gdk-pixbuf2' 'glib2' 'glibc' 'graphene'
-  'gst-plugins-base' 'gst-plugins-base-libs' 'gstreamer' 'gtk4' 'gtksourceview5'
-  'gvfs' 'libgcc' 'libstdc++' 'pango' 'poppler-glib'
+  'bubblewrap' 'fontconfig' 'gdk-pixbuf2' 'glib2' 'glibc' 'gvfs' 'libgcc'
+  'libstdc++' 'libxkbcommon' 'util-linux' 'wayland'
 )
-makedepends=('rust' 'pkgconf' 'glib2-devel' 'cargo-about' 'python')
-checkdepends=('desktop-file-utils' 'xorg-server-xvfb' 'xorg-xauth' 'dbus'
-              'cantarell-fonts' 'ffmpeg' 'imagemagick' 'gst-libav' 'gst-plugins-good')
+makedepends=('rust>=1.99.1' 'gcc' 'pkgconf' 'glib2-devel' 'cargo-about' 'python')
+checkdepends=('desktop-file-utils' 'cairo' 'cantarell-fonts' 'ffmpeg' 'imagemagick'
+              'libheif' 'vulkan-swrast')
 optdepends=(
-  'ffmpeg: video previews'
+  'alsa-lib: audio preview playback without PulseAudio'
+  'ffmpeg: video and audio previews and thumbnail fallback'
   'ffmpegthumbnailer: video thumbnails'
-  'gst-libav: additional media format playback'
-  'gst-plugins-good: media playback in previews'
+  'git: optional Git Status plugin'
   'gvfs-smb: SMB network locations'
   'imagemagick: RAW image previews'
+  'libheif: HEIC and HEIF previews with ImageMagick'
+  'libpulse: audio preview playback through PulseAudio or PipeWire'
   'libraw: RAW image previews when ImageMagick is unavailable'
+  'libxkbcommon-x11: keyboard input and windowing on X11'
   'squashfs-tools: AppImage icon thumbnails'
-  'xdg-desktop-portal: use Strata for Open/Save file chooser dialogs'
   'udiskie: unlock encrypted volumes with Strata'
-  'xdg-terminal-exec: preferred Open in Terminal launcher (AUR)'
+  'vulkan-icd-loader: Vulkan rendering with an installed Vulkan driver'
+  'xdg-desktop-portal: use Strata for Open/Save file chooser dialogs'
+  'xdg-terminal-exec: preferred Open in Terminal launcher'
   'xdg-utils: set Strata as the default file manager'
 )
 source=(
@@ -42,25 +45,40 @@ source=(
   'rust-licenses.py'
   'license-files.sha256'
   'README.md'
-  'GPL-3.0.txt::https://www.gnu.org/licenses/gpl-3.0.txt'
-  'rquickjs-LICENSE::https://raw.githubusercontent.com/DelSkayn/rquickjs/f3039c8d931417049ce6133b3ff4550ca38438a5/LICENSE'
-  'siphasher-COPYING::https://raw.githubusercontent.com/jedisct1/rust-siphash/451f67d73a772cba325728109bbfa247750ed076/COPYING'
+  'Rune-LICENSE::https://raw.githubusercontent.com/anomalyco/rune/13c3fb5fa7fa2832750038710c40b3d07cf7cb9c/LICENSE'
+  'Darkline-LICENSE-MIT::https://raw.githubusercontent.com/anomalyco/darkline/be156f0c90627089b7357d31c599dba8fcf87c0b/LICENSE-MIT'
+  'Darkline-LICENSE-APACHE::https://raw.githubusercontent.com/anomalyco/darkline/be156f0c90627089b7357d31c599dba8fcf87c0b/LICENSE-APACHE'
+  'rquickjs-LICENSE::https://raw.githubusercontent.com/DelSkayn/rquickjs/65683b3eb73a1818287357ddf2c3fddd23d281d4/LICENSE'
+  # Notices for the source archive's unused Rune Kit math assets.
+  'RaTeX-LICENSE::https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/LICENSE'
+  'KaTeX-LICENSE::https://raw.githubusercontent.com/KaTeX/KaTeX/v0.16.27/LICENSE'
+  'KaTeX-fonts-NOTICE.txt::https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/licenses/KaTeX-fonts-NOTICE.txt'
+  'SIL-OFL-1.1.txt::https://raw.githubusercontent.com/erweixin/RaTeX/9085bdd60c67d5fa1efeb1f46e9b3dcebebf7e54/licenses/SIL-OFL-1.1.txt'
+  'regex-lite-LICENSE-MIT::https://raw.githubusercontent.com/rust-lang/regex/0c07fae444adf0802d84455e689f1143d2dd7790/LICENSE-MIT'
 )
 sha256sums=(
-  '007dfa3e8185206a2da45b509626ec9205fce9629c93c243485a383c54c36b19'
-  'd870099655a74f4f7b1c7f5a05ad2c87a8157e0a8318bcc30fdd8d50bde167fe'
-  'd0fa9af3f42427a28eb3abc132d33866fa6ef30a40b28e9a6706f6f80406f0c8'
-  '16be353621235df9aaa78eb38c8aaafaa8956a25c38d8b779dcf3891154be3c6'
-  '9f67fef993fed86687b3eabbe82fc4bc218bb1f6cf54ebc751e6044c3768e893'
-  '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
+  '40f1f629643d5eb0457b80e2524176f849dcc7de71fc3895bafba0a51bbe3734'
+  '5593e0021d9978beaf2eef967fae6635e68d999b4cd1e1702ef08fc9a44deb3b'
+  'c68dc79827eff3f8df4b2558cfb0d234c799e3d611b902e02438ec19e9e885e5'
+  '69c477593993dced5be0919297881d0f8342e8e0b5a8853f5bed4f243bf834d4'
+  'e9ff91c93b6c6629e7772e521dd2d236fb385af37b78bede06b7a51bc576e558'
+  'b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021'
+  'b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021'
+  'cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30'
   '976ad3d07927343ab99b31510625acba89eac8e0e517c712925620ddeda91b70'
-  'c962ee4d1d05ddc138b202b2540219ebc57893fcf97b364852094a9a94ce1365'
+  'f65e10eaa978c50a58c5e792110b4be5014b865edcb2ade49076bfcc98fa92b0'
+  '766ccc1f306c885aa45542a9846bbd0a505b27a0374f146778171c2254ce18e3'
+  'd6a72bca243df26026696902d865dc3b099222d1da50559fe9e60a3f19973833'
+  '8eea8287e5876b539670cadb82e99f9a7afddec6f6730811be1daf25d2e9bcfd'
+  '6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb'
 )
 
 prepare() {
   cd "strata-$pkgver"
   # Changed notice text requires review, not an automatic checksum refresh.
-  sha256sum LICENSE THIRD_PARTY_LICENSES.md data/licenses/* > license-inputs.sha256
+  sha256sum LICENSE THIRD_PARTY_LICENSES.md data/licenses/* \
+    crates/strata-components/src/controls/icon_picker/emoji/LICENSE* \
+    crates/strata-kit/{fonts,icons,themes}/LICENSE* > license-inputs.sha256
   if ! cmp -s "$srcdir/license-files.sha256" license-inputs.sha256; then
     error 'Bundled license files changed. Review license-files.sha256 before updating it.'
     return 1
@@ -88,17 +106,27 @@ check() {
   export CARGO_HOME="$srcdir/cargo-home"
   desktop-file-validate data/io.github.lgse.Strata.desktop
   target/release/strata --version | grep -Fx "strata $pkgver"
-  # Trash tests need HOME and temporary files on the same filesystem.
-  local test_home
-  test_home=$(mktemp -d)
-  xvfb-run -a -s '-screen 0 1280x1024x24 -nolisten tcp -noreset' \
-    dbus-run-session -- env -u WAYLAND_DISPLAY -u XDG_CONFIG_HOME \
-    -u XDG_DATA_HOME -u XDG_CACHE_HOME -u XDG_STATE_HOME -u XDG_RUNTIME_DIR \
-    HOME="$test_home" GDK_BACKEND=x11 GTK_A11Y=none \
-    NO_AT_BRIDGE=1 GIO_USE_VFS=local GSK_RENDERER=cairo STRATA_REQUIRE_GTK_TESTS=1 \
-    CARGO_BUILD_JOBS=2 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 \
-    cargo test --frozen --no-default-features --bin strata
-  rm -rf "$test_home"
+  local graph
+  graph=$(cargo tree --frozen --no-default-features --edges normal,build --prefix none)
+  if grep -Eq '^unrar(_sys)? v' <<< "$graph"; then
+    error 'The release dependency graph must not include UnRAR.'
+    return 1
+  fi
+  # Follow mise's headless workspace setup; keep RAR and the separate QA harness off.
+  (
+    local test_home
+    test_home=$(mktemp -d)
+    trap 'rm -rf "$test_home"' EXIT
+    env -u DISPLAY -u WAYLAND_SOCKET -u XDG_RUNTIME_DIR \
+      WAYLAND_DISPLAY=strata-test-no-wayland \
+      DBUS_SESSION_BUS_ADDRESS=unix:path=/nonexistent/strata-test-no-bus \
+      HOME="$test_home" XDG_CONFIG_HOME="$test_home/config" \
+      XDG_DATA_HOME="$test_home/data" XDG_CACHE_HOME="$test_home/cache" \
+      XDG_STATE_HOME="$test_home/state" GIO_USE_VFS=local NO_AT_BRIDGE=1 \
+      CARGO_BUILD_JOBS=2 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0 \
+      cargo test --frozen --workspace --all-targets --no-default-features \
+      --features test-support,invariant-checks -- --nocapture --test-threads=1
+  )
 }
 
 package() {
@@ -113,9 +141,20 @@ package() {
     "$pkgdir/usr/share/strata/io.github.lgse.Strata.FileManager1.service"
   install -Dm644 LICENSE THIRD_PARTY_LICENSES.md RUST-LICENSES.md \
     -t "$pkgdir/usr/share/licenses/$pkgname/"
-  install -Dm644 "$srcdir/GPL-3.0.txt" "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+  install -Dm644 "$srcdir"/{Rune-LICENSE,Darkline-LICENSE-MIT,Darkline-LICENSE-APACHE} \
+    -t "$pkgdir/usr/share/licenses/$pkgname/"
   # Retain the paths referenced by THIRD_PARTY_LICENSES.md.
-  install -Dm644 data/licenses/* -t "$pkgdir/usr/share/licenses/$pkgname/data/licenses/"
+  local notice
+  for notice in data/licenses/* crates/strata-components/src/controls/icon_picker/emoji/LICENSE* \
+      crates/strata-kit/{fonts,icons,themes}/LICENSE*; do
+    install -Dm644 "$notice" "$pkgdir/usr/share/licenses/$pkgname/$notice"
+  done
+  install -Dm644 vendor/rune-text-fonts-0.0.1/assets/{Inter,IBMPlexMono}-LICENSE.txt \
+    -t "$pkgdir/usr/share/licenses/$pkgname/rune-text-fonts/"
+  local plugin
+  for plugin in data/plugins/*; do
+    install -Dm644 "$plugin"/* -t "$pkgdir/usr/share/strata/${plugin#data/}"
+  done
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/PACKAGING.md"
   install -Dm644 docs/portal-file-chooser.md \
@@ -133,8 +172,9 @@ MARKER
     --exclude="strata-$pkgver/target" \
     -C "$srcdir" "strata-$pkgver" \
     -C "$startdir" PKGBUILD .SRCINFO README.md about.toml rust-licenses.py \
-    license-files.sha256 "strata-$pkgver.tar.gz" GPL-3.0.txt \
-    rquickjs-LICENSE siphasher-COPYING
+    license-files.sha256 "strata-$pkgver.tar.gz" Rune-LICENSE Darkline-LICENSE-MIT \
+    Darkline-LICENSE-APACHE rquickjs-LICENSE RaTeX-LICENSE KaTeX-LICENSE \
+    KaTeX-fonts-NOTICE.txt SIL-OFL-1.1.txt regex-lite-LICENSE-MIT
   (cd "${PKGDEST:-$startdir}" && sha256sum "$archive") \
     > "${PKGDEST:-$startdir}/$archive.sha256"
 }
