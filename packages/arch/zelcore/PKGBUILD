@@ -1,0 +1,54 @@
+# Maintainer: CodeFriendly <https://repo.codefriendly.com>
+pkgname=zelcore
+pkgver=8.43.1
+pkgrel=1
+pkgdesc="Non-custodial multi-chain cryptocurrency wallet"
+arch=('x86_64')
+url="https://zelcore.io/wallet"
+# Proprietary: https://zelcore.io/terms
+license=('LicenseRef-zelcore')
+depends=('alsa-lib'
+         'at-spi2-core'
+         'cairo'
+         'dbus'
+         'expat'
+         'glib2'
+         'glibc'
+         'gtk3'
+         'hicolor-icon-theme'
+         'libcups'
+         'libgcc'
+         'libnotify'
+         'libsecret'
+         'libx11'
+         'libxcb'
+         'libxcomposite'
+         'libxdamage'
+         'libxext'
+         'libxfixes'
+         'libxkbcommon'
+         'libxrandr'
+         'mesa'
+         'nspr'
+         'nss'
+         'pango'
+         'systemd-libs'
+         'xdg-utils')
+optdepends=('libappindicator: system tray icon')
+options=('!strip' '!debug')
+# URL and checksum are published at https://zelcore.io/api/releases
+source=("https://cdn.zelcore.workers.dev/releases/${pkgver}/zelcore_${pkgver}_amd64.deb")
+sha256sums=('619db29cd3b7609d2862f1eee0e82eda265dda8638cbeb5e9d30240860f4c706')
+
+package() {
+    bsdtar -xf data.tar.xz -C "$pkgdir"
+    # The vendor archive ships world-writable files.
+    chmod -R go-w "$pkgdir"
+
+    # Without this marker the built-in updater stays off instead of running dpkg over pacman's files.
+    rm "$pkgdir/opt/ZelCore/resources/package-type"
+
+    install -d "$pkgdir/usr/bin" "$pkgdir/usr/share/licenses/$pkgname"
+    ln -s /opt/ZelCore/zelcore "$pkgdir/usr/bin/zelcore"
+    ln -s /opt/ZelCore/LICENSE{.electron.txt,S.chromium.html} "$pkgdir/usr/share/licenses/$pkgname/"
+}

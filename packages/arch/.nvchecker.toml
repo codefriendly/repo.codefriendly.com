@@ -151,3 +151,8 @@ source = "github"
 github = "omacom/omarchy"
 use_latest_release = true
 prefix = "v"
+
+[zelcore]
+source = "regex"
+url = "https://zelcore.io/api/releases"
+regex = '"release":"([0-9.]+)","date":"[^"]+","latest":true'

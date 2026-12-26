@@ -32,6 +32,7 @@ Inclusion does not imply that CodeFriendly is the current AUR maintainer.
 | [whelk](packages/arch/whelk) | Signed binary repository | `sudo pacman -S whelk` |
 | [whelk-backgrounds](packages/arch/whelk-backgrounds) | Signed binary repository | `sudo pacman -S whelk-backgrounds` |
 | [whelk-shell](packages/arch/whelk-shell) | Signed binary repository | `sudo pacman -S whelk-shell` |
+| [zelcore](packages/arch/zelcore) | [Recipe — build locally](https://repo.codefriendly.com/packages.html#local-build) | `makepkg -si` |
 <!-- package-catalog:end -->
 
 Configure the [signed binary repository](https://repo.codefriendly.com/#arch)
