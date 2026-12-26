@@ -145,8 +145,8 @@ debug_package = false
 description = "The complete Whelk desktop for Hyprland: the shell, its wallpapers and the tools they use."
 
 [whelk-shell]
-published_version = "4.6.3-1"
-published_at = 2026-12-26T20:56:01+00:00
+published_version = "4.6.3-2"
+published_at = 2026-12-26T21:18:46+00:00
 binary_repo = true
 aur_maintainer = false
 architecture = "x86_64"
