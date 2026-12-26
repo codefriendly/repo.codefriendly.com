@@ -30,8 +30,11 @@ Inclusion does not imply that CodeFriendly is the current AUR maintainer.
 | [sononym](packages/arch/sononym) | [AUR — build locally](https://aur.archlinux.org/packages/sononym) | `paru -S sononym` |
 | [strata-fm](packages/arch/strata-fm) | Signed binary repository | `sudo pacman -S strata-fm` |
 | [whelk](packages/arch/whelk) | Signed binary repository | `sudo pacman -S whelk` |
+| [whelk](packages/arch/whelk) | [AUR — build locally](https://aur.archlinux.org/packages/whelk) | `paru -S whelk` |
 | [whelk-backgrounds](packages/arch/whelk-backgrounds) | Signed binary repository | `sudo pacman -S whelk-backgrounds` |
+| [whelk-backgrounds](packages/arch/whelk-backgrounds) | [AUR — build locally](https://aur.archlinux.org/packages/whelk-backgrounds) | `paru -S whelk-backgrounds` |
 | [whelk-shell](packages/arch/whelk-shell) | Signed binary repository | `sudo pacman -S whelk-shell` |
+| [whelk-shell](packages/arch/whelk-shell) | [AUR — build locally](https://aur.archlinux.org/packages/whelk-shell) | `paru -S whelk-shell` |
 | [zelcore](packages/arch/zelcore) | [Recipe — build locally](https://repo.codefriendly.com/packages.html#local-build) | `makepkg -si` |
 <!-- package-catalog:end -->
 

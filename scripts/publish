@@ -85,10 +85,14 @@ read_url="https://aur.archlinux.org/${pkgbase}.git"
 write_url="ssh://aur@aur.archlinux.org/${pkgbase}.git"
 aur_ref="refs/remotes/aur-publish/${pkgbase}"
 
-git fetch --quiet "$read_url" "+master:${aur_ref}"
+# A package that is not in AUR yet has an empty repository; the first push creates it.
+remote_heads=$(git ls-remote "$read_url")
+[[ -z $remote_heads ]] || git fetch --quiet "$read_url" "+master:${aur_ref}"
 export_commit=$(git subtree split --prefix="$package_prefix")
 
-if ! git merge-base --is-ancestor "$aur_ref" "$export_commit"; then
+if [[ -z $remote_heads ]]; then
+  echo "'$pkgbase' is not in AUR yet; this creates it."
+elif ! git merge-base --is-ancestor "$aur_ref" "$export_commit"; then
   echo "Refusing non-fast-forward update of AUR package '$pkgbase'." >&2
   echo "Pull/import its current AUR history before publishing." >&2
   exit 1

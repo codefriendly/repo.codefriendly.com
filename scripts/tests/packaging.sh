@@ -101,6 +101,17 @@ bash scripts/publish --dry-run layout-fixture > "$tmp/publish.log" 2>&1
 split=$(git subtree split --prefix=packages/arch/layout-fixture 2> "$tmp/updated-split.log")
 git merge-base --is-ancestor "$aur_tip" "$split"
 printf 'PASS: publication validates metadata and previews a fast-forward without changing the remote\n'
+
+# AUR serves an empty repository for a package that does not exist yet.
+mv "$tmp/aur/layout-fixture.git" "$tmp/existing.git"
+git init --quiet --bare "$tmp/aur/layout-fixture.git"
+bash scripts/publish --dry-run layout-fixture > "$tmp/first-publish.log" 2>&1
+grep -q 'not in AUR yet' "$tmp/first-publish.log"
+rm -r "$tmp/aur/layout-fixture.git"
+expect_failure bash scripts/publish --dry-run layout-fixture
+mv "$tmp/existing.git" "$tmp/aur/layout-fixture.git"
+printf 'PASS: first publication previews a new package; an unreachable remote is rejected\n'
+
 python3 scripts/catalog.py --allow-aur layout-fixture
 expect_failure python3 scripts/catalog.py --allow-binary layout-fixture
 expect_failure python3 scripts/catalog.py --allow-aur unreviewed
