@@ -12,11 +12,14 @@ License texts for the identifiers below are in `/usr/share/licenses/spdx/`
 
 - **Dear ImGui** (compiled in) - MIT. Copyright (c) 2014-2026 Omar Cornut.
   Full text: `imgui-LICENSE.txt` in this directory.
-- **On-screen-display icons** (`osd-*.png`, `play-*.png`), drawn from icon
-  sets as documented in upstream `client_generic/osd-icons/README.md`:
+- **On-screen-display and keyboard-help icons** (`osd-*.png`, `play-*.png`,
+  `keys-arrows.png`, `keys-speed.png`), drawn from icon sets as documented in
+  upstream `client_generic/osd-icons/README.md`:
   - Font Awesome Free 5 (Fa* icons) - CC-BY-4.0, https://fontawesome.com.
-    Changes: stretched, recoloured and rasterised.
-  - Lucide (Lu* icons and Repeat) - ISC, https://lucide.dev.
+    Changes: stretched, recoloured and rasterised. The arrow-key illustration
+    uses Font Awesome thumbs and step arrows.
+  - Lucide (Lu* icons and Repeat) - ISC, https://lucide.dev. The speed-key
+    illustration uses Lucide's turtle and rabbit.
   - Material icons (replay_10 / forward_10, redrawn) - Apache-2.0,
     https://github.com/google/material-design-icons. Digits are outlines of
     Lato Black.
