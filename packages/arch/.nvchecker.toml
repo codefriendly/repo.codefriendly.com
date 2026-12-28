@@ -97,6 +97,12 @@ github = "janbar/noson-app"
 use_latest_release = true
 prefix = "v"
 
+[omasnap]
+source = "github"
+github = "omacom/omasnap"
+use_latest_release = true
+prefix = "v"
+
 [pangolin]
 source = "github"
 github = "fosrl/cli"

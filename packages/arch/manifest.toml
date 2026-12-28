@@ -133,6 +133,13 @@ architecture = "x86_64"
 debug_package = false
 description = "Ollama with a trimmed CUDA build: CPU plus ollama-cuda for Ada (RTX 40 series, sm_89) GPUs only."
 
+[omasnap]
+binary_repo = true
+aur_maintainer = true
+architecture = "x86_64"
+debug_package = false
+description = "A screenshot and annotation tool for Hyprland, built from source."
+
 # The whelk packages are maintained in https://github.com/whelk-desktop/whelk-pkgs.
 # Edit them there, then copy the changed recipe here.
 [whelk]
