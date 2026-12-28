@@ -221,7 +221,7 @@ grep -Fq '| layout-fixture | 2.4.1-1 | 2026-01-02 | No |' PACKAGE-REVIEW.local.m
 uv run --locked scripts/catalog.py
 grep -q 'href="./packages.html#package-layout-fixture"' site/dist/index.html
 grep -q 'id="package-layout-fixture"' site/dist/packages.html
-grep -q 'layout-fixture-2.4.1-1-aarch64.pkg.tar.zst' site/dist/packages.html
+grep -q 'layout-fixture-2.4.1-1-any.pkg.tar.zst' site/dist/packages.html
 [[ $(grep -c 'href="./packages.html#package-layout-fixture"' site/dist/index.html) == 1 ]]
 ! grep -q '2.4.0-3' site/dist/index.html
 
@@ -276,7 +276,7 @@ python3 scripts/catalog.py --sync-package-review
 grep -Fq '| pending-fixture | Not published in this repository | Not recorded | No |' PACKAGE-REVIEW.local.md
 python3 scripts/catalog.py --record-release pending-fixture 3.0-2 --published-at 2026-01-04T02:30:00Z
 uv run --locked scripts/catalog.py
-grep -Fq 'pending-fixture-3.0-2-x86_64.pkg.tar.zst' site/dist/packages.html
+grep -Fq 'pending-fixture-3.0-2-any.pkg.tar.zst' site/dist/packages.html
 grep -Fq '| pending-fixture | 3.0-2 | 2026-01-04 | No |' PACKAGE-REVIEW.local.md
 printf 'PASS: new approved packages stay unlisted until their first verified publication\n'
 
