@@ -24,6 +24,8 @@ Inclusion does not imply that CodeFriendly is the current AUR maintainer.
 | [herdr-desktop](packages/arch/herdr-desktop) | Signed binary repository | `sudo pacman -S herdr-desktop` |
 | [infinidream](packages/arch/infinidream) | Signed binary repository | `sudo pacman -S infinidream` |
 | [monstar](packages/arch/monstar) | Signed binary repository | `sudo pacman -S monstar` |
+| [omasnap](packages/arch/omasnap) | Signed binary repository | `sudo pacman -S omasnap` |
+| [omasnap](packages/arch/omasnap) | [AUR — build locally](https://aur.archlinux.org/packages/omasnap) | `paru -S omasnap` |
 | [pangolin](packages/arch/pangolin) | Signed binary repository | `sudo pacman -S pangolin` |
 | [rar](packages/arch/rar) | [Recipe — build locally](https://repo.codefriendly.com/packages.html#local-build) | `makepkg -si` |
 | [remanager](packages/arch/remanager) | Signed binary repository | `sudo pacman -S remanager` |
