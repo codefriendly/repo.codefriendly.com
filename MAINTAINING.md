@@ -221,6 +221,12 @@ dependencies, use the host's repository configuration, or bypass missing
 dependencies. Builds use the Docker daemon's native architecture;
 this is not a cross-compilation workflow.
 
+Add `--cachyos` for packages that pin a CachyOS build of a dependency, for
+example `scripts/build arch cua-hyprland-plugin-cachyos --cachyos`. It uses the
+`cachyos/cachyos-v4` image and the separate `codefriendly-build-cachyos:local`
+tag, so the build host needs an x86-64-v4 CPU. The packages themselves are
+compiled for generic x86-64.
+
 The command prints the output path. By default it creates a directory under
 `/tmp`; `--output` selects an empty directory instead. Outputs include packages,
 generated `.SRCINFO`, and image/build logs. Each package also has a `.PKGINFO`

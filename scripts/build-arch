@@ -4,7 +4,7 @@
 set -euo pipefail
 
 usage() {
-  echo "Usage: scripts/build arch <pkgbase> [--refresh-image] [--codefriendly-repo] [--output <directory>]" >&2
+  echo "Usage: scripts/build arch <pkgbase> [--refresh-image] [--codefriendly-repo] [--cachyos] [--output <directory>]" >&2
   exit 2
 }
 [[ $# -ge 1 ]] || usage
@@ -16,11 +16,17 @@ shift
 }
 refresh=false
 codefriendly_repo=false
+image=codefriendly-build-arch:local
+build_options=()
 output=
 while [[ $# -gt 0 ]]; do
   case $1 in
     --refresh-image) refresh=true; shift ;;
     --codefriendly-repo) codefriendly_repo=true; shift ;;
+    --cachyos)
+      image=codefriendly-build-cachyos:local
+      build_options+=(--build-arg BASE=cachyos/cachyos-v4:latest)
+      shift ;;
     --output) [[ $# -ge 2 && -n $2 ]] || usage; output=$2; shift 2 ;;
     *) usage ;;
   esac
@@ -38,8 +44,6 @@ else
 fi
 output=$(cd "$output" && pwd -P)
 echo "Build output: $output"
-image=codefriendly-build-arch:local
-build_options=()
 if $refresh; then
   build_options+=(--pull --no-cache)
 fi
