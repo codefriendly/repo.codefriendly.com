@@ -1,0 +1,27 @@
+pkgbase = cua-hyprland-plugin-cachyos
+	pkgdesc = Cua input plugin for the CachyOS build of Hyprland
+	pkgver = 0.82.1
+	pkgrel = 1
+	url = https://github.com/trycua/cua
+	arch = x86_64
+	license = MIT
+	checkdepends = python
+	makedepends = cmake>=3.30
+	makedepends = ninja
+	makedepends = pkgconf
+	makedepends = binutils
+	makedepends = gcc
+	depends = hyprland=0.57.2-6.1
+	depends = aquamarine
+	depends = glibc
+	depends = hyprutils
+	depends = libgcc
+	depends = libstdc++
+	depends = libxkbcommon
+	depends = wayland
+	conflicts = cua-hyprland-plugin
+	conflicts = cua-hyprland-plugin-local
+	source = https://github.com/trycua/cua/releases/download/cua-driver-rs-v0.82.1/cua-hyprland-plugin-0.82.1-9daf84643781286443a1fcb949c0e76abfa9bd75.tar.gz
+	sha256sums = 051961f80e3dd7213df7036b93adcd37eb795fda23fed9c152794c3ce9734008
+
+pkgname = cua-hyprland-plugin-cachyos

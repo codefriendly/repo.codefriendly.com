@@ -1,0 +1,39 @@
+# Maintainer: Robert Holak <rholak@users.noreply.github.com>
+# Hyprland plugins only work with the exact build they were compiled against.
+# Update _hyprland and _hyprland_pkg together, and rebuild, for each Hyprland update.
+pkgname=cua-hyprland-plugin-cachyos
+pkgver=0.82.1
+pkgrel=1
+pkgdesc='Cua input plugin for the CachyOS build of Hyprland'
+arch=('x86_64')
+url='https://github.com/trycua/cua'
+license=('MIT')
+_hyprland=0.57.2
+_hyprland_pkg=0.57.2-6.1
+_revision=9daf84643781286443a1fcb949c0e76abfa9bd75
+_stem=cua-hyprland-plugin-$pkgver-$_revision
+depends=("hyprland=$_hyprland_pkg" 'aquamarine' 'glibc' 'hyprutils' 'libgcc' 'libstdc++' 'libxkbcommon' 'wayland')
+makedepends=('cmake>=3.30' 'ninja' 'pkgconf' 'binutils' 'gcc')
+checkdepends=('python')
+conflicts=('cua-hyprland-plugin' 'cua-hyprland-plugin-local')
+source=("$url/releases/download/cua-driver-rs-v$pkgver/$_stem.tar.gz")
+sha256sums=('051961f80e3dd7213df7036b93adcd37eb795fda23fed9c152794c3ce9734008')
+
+build() {
+  cmake -S "$_stem" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCUA_HYPRLAND_EXPECTED_VERSION="$_hyprland" \
+    -DCUA_HYPRLAND_INPUT=ON \
+    -DBUILD_TESTING=ON
+  cmake --build build --parallel 3
+}
+
+check() {
+  ctest --test-dir build --output-on-failure
+}
+
+package() {
+  install -Dm755 build/cua-hyprland-plugin.so "$pkgdir/usr/lib/cua/hyprland/cua-hyprland-plugin.so"
+  install -Dm644 "$_stem/LICENSE.md" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$_stem/SOURCE-PROVENANCE.json" "$pkgdir/usr/share/$pkgname/SOURCE-PROVENANCE.json"
+}

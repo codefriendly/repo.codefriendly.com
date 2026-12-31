@@ -8,6 +8,19 @@ github = "bjarneo/cliamp"
 use_latest_release = true
 prefix = "v"
 
+[cua-hyprland-plugin-cachyos]
+# Baseline: _hyprland_pkg. A new value means the package blocks Hyprland updates until it is rebuilt.
+source = "regex"
+url = "https://mirror.cachyos.org/repo/x86_64_v4/cachyos-extra-v4/"
+regex = '"hyprland-([0-9][0-9.]*-[0-9.]+)-x86_64_v4\.pkg\.tar\.zst"'
+
+["cua-hyprland-plugin-cachyos:driver"]
+# Baseline: pkgver. Match the Cua Driver version that Hermes installs, which can be older than this.
+source = "git"
+git = "https://github.com/trycua/cua"
+include_regex = 'cua-driver-rs-v\d+\.\d+\.\d+'
+prefix = "cua-driver-rs-v"
+
 [infinidream]
 source = "github"
 github = "e-dream-ai/client"
